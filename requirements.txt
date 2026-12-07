@@ -1,2 +1,1 @@
 prometheus-client==0.26.0
- ./scripts/run.sh

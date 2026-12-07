@@ -12,6 +12,10 @@ spec:
     metadata:
       labels:
         app: currency                # 4. the same as 3
+      annotations:                   # M6: on the POD TEMPLATE - Prometheus scrapes Pods
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "8080"   # the containerPort, in quotes (annotations are text)
+        prometheus.io/path: "/metrics"
     spec:
       securityContext:
         runAsNonRoot: true           # 5. Dockerfile has USER 1000:1000 (week 5)

@@ -5,7 +5,7 @@
 A small HTTP service that converts money between currencies. Exchange rates are
 hard-coded (not live), so the service needs no internet and no API keys.
 
-Written in Python 3, The only dependency is prometheus-client.
+Written in Python 3. The only dependency is prometheus-client.
 
 ```bash
 pip install -r requirements.txt
@@ -20,6 +20,7 @@ pip install -r requirements.txt
 | GET | `/rates` | All rates relative to KZT |
 | GET | `/convert?from=USD&to=KZT&amount=100` | Conversion result (`to` defaults to KZT) |
 | GET | `/metrics` | Prometheus metrics: `http_requests_total`, `http_request_duration_seconds` |
+
 Supported currencies: KZT, USD, EUR, RUB, CNY. Unknown currency or a bad
 amount returns `400`, an unknown path returns `404`.
 
